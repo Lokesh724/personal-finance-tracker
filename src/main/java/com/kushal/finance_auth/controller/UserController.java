@@ -40,4 +40,14 @@ public class UserController {
         return "Phone Verified Successfully!";
     }
 
+//login API
+    @PostMapping("/login-phone")
+    public String loginWithPhone(
+            @RequestParam String phone,
+            @RequestParam String password) {
+
+        userService.loginWithPhone(phone, password);
+        return "Login Successful!";
+    }
+
 }

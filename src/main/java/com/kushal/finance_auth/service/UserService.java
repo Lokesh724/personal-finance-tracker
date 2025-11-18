@@ -7,6 +7,6 @@ public interface UserService {
     String generateOtp();
     User verifyEmailOtp(String email, String otp);
     User verifyPhoneOtp(String phone, String otp);
-
+    User loginWithPhone(String phone, String password);
 
 }

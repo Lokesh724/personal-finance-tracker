@@ -170,4 +170,31 @@ public class UserServiceLogic implements UserService {
         return hasUpper && hasLower && hasDigit && hasSpecial;
     }
 
+
+
+
+//login logic
+    @Override
+    public User loginWithPhone(String phone, String password) {
+
+        // 1. Check user exists by phone
+        User user = userRepository.findByPhone(phone);
+
+        if (user == null) {
+            throw new RuntimeException("Phone number not registered!");
+        }
+
+        // 2. Check phone OTP verified
+        if (!user.isPhoneVerified()) {
+            throw new RuntimeException("Phone number not verified!");
+        }
+
+        // 3. Check password
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new RuntimeException("Invalid password!");
+        }
+
+        return user;
+    }
+
 }
